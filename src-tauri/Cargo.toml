@@ -1,0 +1,23 @@
+[package]
+name = "mgrs-converter"
+version = "2.0.0"
+description = "Конвертер координат СК-42, WGS-84, MGRS"
+edition = "2021"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["custom-protocol"] }
+tauri-plugin-single-instance = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+rfd = "0.15"
+arboard = { version = "3", default-features = false }
+regex = { version = "1", default-features = false, features = ["std", "unicode"] }
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+strip = true

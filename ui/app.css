@@ -1,0 +1,81 @@
+/* Только то, чего нет в стилях «Рапорт-Контроля» (rk/) */
+.lic { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+body .view { overflow: hidden; --st-h: calc(100vh - 194px); }
+/* список и история: по содержимому, но не выше окна — дальше прокрутка внутри */
+#view-reports > .st-main, #view-doccal > .st-main { height: auto; max-height: var(--st-h); }
+.tb-logo img, .logo img { pointer-events: none; }
+button.stat { width: 100%; font: inherit; color: inherit; cursor: pointer; text-align: left; }
+.stat .st-sq { font-size: 13px; color: var(--done-ink); }
+
+/* ---------- конвертер ---------- */
+.cv-main { display: grid; grid-template-columns: minmax(0, 1fr) clamp(320px, 27vw, 380px); gap: 14px; padding: 12px; overflow: hidden; scrollbar-gutter: auto; }
+.cv-fmt { display: flex; align-items: center; gap: 10px; margin: 4px 0 10px; font-size: 12.5px; color: var(--muted); }
+.cv-fmt select { flex: 1; min-width: 0; height: 34px; padding: 0 10px; color: var(--text); font-size: 13.5px; }
+.cv-side { min-height: 0; overflow: auto; padding-right: 6px; scrollbar-width: thin; scrollbar-color: rgba(var(--ink-rgb), .22) transparent; }
+.cv-in { position: relative; }
+.cv-in input { width: 100%; height: 46px; padding: 0 42px 0 14px; border-radius: 12px; font-size: 16px; font-variant-numeric: tabular-nums; }
+.cv-in input.bad { border-color: rgba(var(--late-rgb), .7); }
+.cv-x { position: absolute; right: 8px; top: 8px; width: 30px; height: 30px; display: grid; place-items: center; border: 0; border-radius: 50%; background: none; color: var(--muted); cursor: pointer; }
+.cv-x:hover { background: rgba(var(--ink-rgb), .1); color: var(--text); }
+.cv-btns { display: flex; gap: 8px; margin: 10px 0 14px; }
+.cv-btns .primary { flex: 1; }
+.cv-big { padding: 14px 16px; border-radius: 14px; border: 1px solid rgba(var(--done-rgb), .4); background: rgba(var(--done-rgb), .09); }
+.cv-big .k, .cv-row .k { font-size: 12px; color: var(--muted); }
+.cv-big .v { margin: 4px 0 12px; font-size: 23px; font-weight: 650; font-variant-numeric: tabular-nums; user-select: text; overflow-wrap: anywhere; }
+.cv-act { display: flex; flex-wrap: wrap; gap: 8px; }
+.cv-act .btn .lic { width: 15px; height: 15px; }
+.cv-card { margin-top: 12px; padding: 2px 14px; border: 1px solid var(--edge-soft); border-radius: 14px; background: rgba(var(--ink-rgb), .025); }
+.cv-row { display: flex; align-items: center; gap: 10px; padding: 8px 0; min-height: 50px; }
+.cv-row + .cv-row { border-top: 1px solid var(--edge-soft); }
+.cv-row > div { flex: 1; min-width: 0; }
+.cv-row .v { margin-top: 1px; font-size: 14px; font-variant-numeric: tabular-nums; user-select: text; overflow-wrap: anywhere; }
+.ic-btn { flex: none; width: 32px; height: 32px; display: grid; place-items: center; border: 0; border-radius: 9px; background: none; color: var(--muted); cursor: pointer; }
+.ic-btn:hover { background: rgba(var(--ink-rgb), .1); color: var(--text); }
+.cv-note { display: flex; gap: 9px; margin: 12px 0 0; padding: 10px 12px; border-radius: 12px; font-size: 12.5px; line-height: 1.45; background: rgba(var(--accent-rgb), .1); border: 1px solid rgba(var(--accent-rgb), .25); }
+.cv-note.warn { background: rgba(var(--warn-rgb), .1); border-color: rgba(var(--warn-rgb), .35); }
+.cv-note.bad { margin-top: 0; background: rgba(var(--late-rgb), .1); border-color: rgba(var(--late-rgb), .35); }
+.cv-note .lic { margin-top: 1px; }
+.cv-sub { margin: 16px 2px 6px; font-size: 12px; color: var(--muted); }
+.cv-alt, .cv-ex { display: flex; width: 100%; justify-content: space-between; gap: 10px; padding: 8px 12px; margin-bottom: 6px; font: inherit; font-size: 13px; text-align: left; color: var(--text); border: 1px solid var(--edge-soft); border-radius: 10px; background: rgba(var(--ink-rgb), .025); cursor: pointer; font-variant-numeric: tabular-nums; }
+.cv-alts { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.cv-alts .cv-alt { justify-content: center; margin: 0; padding: 8px 4px; font-size: 12.5px; white-space: nowrap; }
+.cv-alt:hover, .cv-ex:hover { background: rgba(var(--ink-rgb), .07); }
+.cv-ex span:last-child { color: var(--muted); flex: none; }
+
+/* карта: свой слой, чтобы панели Leaflet (z-index до 1000) не перекрывали меню */
+.cv-map { position: relative; isolation: isolate; z-index: 0; min-height: 0; border-radius: 14px; overflow: hidden; border: 1px solid var(--edge-soft); }
+#map { position: absolute; inset: 0; background: rgba(var(--ink-rgb), .06); font: inherit; }
+body:not(.light) #map.plain .leaflet-tile-pane { filter: invert(.9) hue-rotate(180deg) saturate(.55) brightness(1.15); }
+.map-off { position: absolute; inset: 0; z-index: 2000; display: grid; place-items: center; padding: 30px; text-align: center; color: var(--muted); background: rgba(var(--base-rgb), .95); }
+body #mapSeg { position: absolute; right: 12px; top: 12px; z-index: 2100; background: rgba(var(--base-rgb), .93); border-color: var(--edge); }
+.map-err { position: absolute; left: 60px; right: 12px; top: 62px; z-index: 1500; padding: 9px 13px; border-radius: 10px; font-size: 12.5px; background: rgba(var(--base-rgb), .95); border: 1px solid rgba(var(--warn-rgb), .5); }
+.leaflet-container a { color: var(--accent); }
+body .leaflet-bar { border: 1px solid var(--edge); border-radius: 10px; overflow: hidden; }
+body .leaflet-bar a { background: rgba(var(--base-rgb), .95); color: var(--text); border-bottom-color: var(--edge-soft); }
+body .leaflet-bar a:hover { background: rgb(var(--base-rgb)); color: var(--accent); }
+body .leaflet-container .leaflet-control-attribution, body .leaflet-control-scale-line { background: rgba(var(--base-rgb), .85); color: var(--muted); border-color: var(--muted); text-shadow: none; }
+body .leaflet-tooltip { background: rgb(var(--base-rgb)); color: var(--text); border: 1px solid var(--edge); border-radius: 8px; box-shadow: none; }
+body .leaflet-tooltip::before { display: none; }
+.pin svg { display: block; filter: drop-shadow(0 4px 5px rgba(0, 0, 0, .45)); }
+
+/* ---------- список и история ---------- */
+.st-main > .an-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin: 0 0 14px; }
+.an-head h2 { margin: 0; font-size: 19px; font-weight: 650; }
+.an-head p { margin: 3px 0 0; font-size: 13px; color: var(--muted); }
+#btIn { display: block; width: 100%; min-height: 110px; padding: 12px 14px; border-radius: 12px; line-height: 1.55; font-variant-numeric: tabular-nums; }
+.bt-bar { display: flex; align-items: center; gap: 8px; margin: 10px 0 14px; }
+.bt-bar .small { margin-left: 6px; }
+.tbl { border: 1px solid var(--edge-soft); border-radius: 14px; background: rgba(var(--ink-rgb), .025); overflow: hidden; }
+.tbl td { font-variant-numeric: tabular-nums; }
+.tbl tr:last-child td { border-bottom: 0; }
+.tbl td.in { max-width: 260px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); }
+.tbl td.er { color: var(--late-ink); }
+.tbl td.m { font-weight: 600; white-space: nowrap; }
+.tbl td.ac { width: 1%; padding: 4px 10px; white-space: nowrap; }
+.tbl td.ac .ic-btn { display: inline-grid; }
+.tbl tr.go { cursor: pointer; }
+.tbl tr.go:hover td { background: rgba(var(--ink-rgb), .04); }
+.tbl tr.go:focus-visible { outline: 2px solid rgba(var(--accent-rgb), .7); outline-offset: -2px; }
+.empty-l { padding: 60px 20px; text-align: center; color: var(--muted); }
+.confirm-box { width: min(420px, 100%); }
+@media (max-width: 1250px) { body .sidebar .btn-new { padding: 0 10px; gap: 4px; font-size: 13px; } body .sidebar .bn-lbl { margin-right: 0; } body .sidebar .bn-orb { width: 22px; } }

@@ -1,0 +1,186 @@
+/* ===== Светлая тема (body.light): «жидкое стекло» на светлом фоне =====
+   Файл собирается скриптом из style.css и features.css; ручные правки — в конце.
+   Светлые палитры (themes.css) переопределяют только переменные ниже. */
+body.light {
+  --bg: #e9edf5;
+  --text: #182033;
+  --glass: rgba(255, 255, 255, .58);
+  --surface: rgba(255, 255, 255, .55);
+  --surface-hover: rgba(255, 255, 255, .85);
+  --edge: rgba(var(--ink-rgb), .13);
+  --edge-soft: rgba(var(--ink-rgb), .08);
+  --shine: inset 0 1px 0 rgba(255, 255, 255, .9);
+  --shadow: 0 12px 30px -16px rgba(40, 52, 90, .35);
+  --glass-strong: rgba(var(--base-rgb), .94);
+  --muted: rgba(var(--ink-rgb), .64);
+  --faint: rgba(var(--ink-rgb), .42);
+  --base-rgb: 250, 251, 254;
+  --ink-rgb: 22, 30, 52;
+  --shade-rgb: 60, 72, 104;
+  --bg-top: #fafbfe; --bg-bottom: #f3f5fa;
+  --blob1: rgba(72, 112, 220, .34); --blob2: rgba(40, 170, 160, .14);
+  --blob3: rgba(130, 90, 210, .30); --blob4: rgba(210, 120, 150, .12);
+  --accent: #3f74df; --accent-rgb: 63, 116, 223;
+  --sent: #3d74d6; --sent-rgb: 61, 116, 214;
+  --recv: #6f5fc6; --recv-rgb: 111, 95, 198;
+  --done: #1f9467; --done-rgb: 31, 148, 103;
+  --late: #c9475b; --late-rgb: 201, 71, 91;
+  --warn: #b07f12; --warn-rgb: 176, 127, 18;
+  --p50: #a38d0c; --p50-rgb: 163, 141, 12;
+  --p75: #c4661c; --p75-rgb: 196, 102, 28;
+  --order: #a8821d; --order-rgb: 168, 130, 29;
+  --accent-ink: color-mix(in srgb, var(--accent) 80%, black);
+  --done-ink: color-mix(in srgb, var(--done) 82%, black);
+  --late-ink: color-mix(in srgb, var(--late) 85%, black);
+  --order-ink: color-mix(in srgb, var(--order) 70%, black);
+  --recv-ink: color-mix(in srgb, var(--recv) 85%, black);
+  color-scheme: light;
+}
+
+/* --- из style.css --- */
+body.light code { background: rgba(255,255,255,0.65); }
+body.light .logo svg, body.light .logo img { filter: drop-shadow(0 2px 4px rgba(20,30,60,0.0875)); }
+body.light .view::-webkit-scrollbar-thumb, body.light .sheet::-webkit-scrollbar-thumb, body.light .day-panel::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.9); }
+body.light .btn:hover { background: rgba(255,255,255,0.9); }
+body.light .btn.primary { color: rgba(var(--ink-rgb),1); }
+body.light input, body.light select, body.light textarea { background: rgba(20,30,60,0.055); }
+body.light .seg { background: rgba(20,30,60,0.05); }
+body.light .seg button.active { background: rgba(255,255,255,0.8); }
+body.light .day.today .num { color: rgba(var(--ink-rgb),1); }
+body.light .chip { background: rgba(255,255,255,0.55); }
+body.light .rcard:hover { background: rgba(255,255,255,0.7); }
+body.light .progress { background: rgba(255,255,255,0.65); }
+body.light .chips-input { background: rgba(20,30,60,0.055); }
+body.light .tag { background: rgba(255,255,255,0.7); }
+body.light .tag button:hover { color: rgba(var(--ink-rgb),1); }
+body.light .dropzone { border: 1px dashed rgba(var(--ink-rgb),0.174); }
+body.light .file { background: rgba(255,255,255,0.6); }
+body.light .file .fx button:hover { background: rgba(255,255,255,0.8); }
+body.light .svc { border-left: 3px solid rgba(var(--ink-rgb),0.185); }
+body.light .svc.done .status-ic { color: rgba(var(--ink-rgb),1); }
+body.light tr.click:hover td { background: rgba(255,255,255,0.5); }
+body.light .mini-progress { background: rgba(255,255,255,0.65); }
+body.light .drawer::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.9); }
+body.light .donut-track { stroke: rgba(var(--ink-rgb),0.16); }
+body.light .tbar-track { background: rgba(255,255,255,0.55); }
+body.light .tbar.waiting { background: repeating-linear-gradient(45deg, rgba(255,255,255,0.92) 0 3px, rgba(255,255,255,0.7) 3px 8px); }
+body.light .tl-grid { stroke: rgba(var(--ink-rgb),0.16); }
+body.light .arch-ic { background: rgba(255,255,255,0.6); }
+body.light .arch-row.ok .arch-ic { color: rgba(var(--ink-rgb),1); }
+body.light .emblem-big svg, body.light .emblem-big img { filter: drop-shadow(0 4px 10px rgba(20,30,60,0.1)); }
+body.light .switch { background: rgba(255,255,255,0.92); }
+body.light .switch::after { background: rgba(255,255,255,0.92); }
+body.light .ripple { background: rgba(255,255,255,0.92); }
+body.light .tb-btns button:hover { background: rgba(255,255,255,0.7); }
+body.light .tb-btns button.close:hover { color: rgba(var(--ink-rgb),1); }
+body.light .day .pbar { background: rgba(255,255,255,0.6); }
+body.light mark { background: rgba(153,117,0,0.455); color: rgb(127,121,98); }
+body.light .search-count { color: rgb(127,107,53); }
+body.light .svc-chip { background: rgba(255,255,255,0.6); }
+body.light .svc-chip:hover { background: rgba(255,255,255,0.9); }
+body.light .svc-mini span:hover { background: rgba(255,255,255,0.9); }
+body.light .popover { box-shadow: 0 16px 40px -10px rgba(40,52,90,0.224); }
+body.light .popover .pv-row:hover { background: rgba(255,255,255,0.65); }
+body.light .popover .pv-folder:hover { background: rgba(255,255,255,0.9); }
+body.light .arch-row.ok button.arch-ic:hover { color: rgba(var(--ink-rgb),1); }
+body.light button.ddate:hover { color: rgb(127,121,103); }
+body.light .yr-head:hover { background: rgba(255,255,255,0.5); }
+body.light .yr-row:hover { background: rgba(255,255,255,0.55); }
+body.light .rblock { background: rgba(255,255,255,0.475); }
+body.light .rblock:hover { background: rgba(255,255,255,0.65); }
+body.light .rb-bar { background: rgba(255,255,255,0.65); }
+body.light .cal-grid::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.9); }
+body.light .cal-grid::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.92); }
+body.light .ch-legend i.st { background: repeating-linear-gradient(45deg, rgba(var(--ink-rgb),.35) 0 2px, rgba(var(--ink-rgb),.1) 2px 5px); }
+body.light .grp-table tr.g-date td { background: rgba(255,255,255,0.525); }
+body.light .grp-table tr.g-rep td { background: rgba(255,255,255,0.4); }
+body.light .grp-table tr.grp:hover td { background: rgba(255,255,255,0.65); }
+body.light .ss-head:hover { background: rgba(255,255,255,0.5); }
+body.light .ss-row:hover { background: rgba(255,255,255,0.55); }
+body.light .ss-bar { background: rgba(255,255,255,0.7); }
+body.light .ss-late { color: rgba(var(--ink-rgb),1); }
+body.light .sg-head:hover { background: rgba(255,255,255,0.5); }
+body.light .sg-bar { background: rgba(255,255,255,0.7); }
+body.light .sg-row:hover { background: rgba(255,255,255,0.55); }
+body.light .tb-search { background: rgba(255,255,255,0.575); border: 1px solid rgba(var(--ink-rgb),0.119); }
+body.light .tb-search:hover { background: rgba(255,255,255,0.7); border-color: rgba(var(--ink-rgb),0.174); }
+body.light .tb-search:focus-within { box-shadow: 0 0 0 3px rgba(var(--accent-rgb),.18), 0 8px 24px rgba(40,52,90,0.112); }
+body.light .tb-search.has-q { border-color: rgba(153,129,63,0.585); }
+body.light .ts-clear:hover { background: rgba(255,255,255,0.8); }
+body.light .ts-kbd { border: 1px solid rgba(var(--ink-rgb),0.152); background: rgba(255,255,255,0.5); }
+body.light .ss-row.active { background: rgba(153,129,63,0.13); border-color: rgba(153,129,63,0.585); }
+body.light .ml-row:hover { background: rgba(255,255,255,0.65); }
+body.light .dup-badge { color: rgba(var(--ink-rgb),1); }
+body.light .dup-row:hover { background: rgba(255,255,255,0.65); }
+body.light .shared-mark { color: rgb(112,91,45); }
+body.light .search-drop { box-shadow: 0 18px 50px rgba(40,52,90,0.176); }
+body.light .sd-busy { color: rgb(127,107,53); }
+body.light .sd-item:hover { background: rgba(255,255,255,0.6); }
+body.light .sd-count { color: rgb(127,107,53); }
+body.light .sd-open:hover { background: rgba(255,255,255,0.7); }
+body.light .sd-snip { color: rgb(100,103,110); background: rgba(255,255,255,0.45); }
+body.light .f-snip { color: rgb(100,103,110); }
+body.light .f-snip b { color: rgb(127,107,53); }
+body.light .day.dense .rblock { background: linear-gradient(90deg, rgba(255,255,255,0.675) var(--p), rgba(255,255,255,0.4) var(--p)); }
+body.light .cal.glass, body.light .day-panel.glass { background: linear-gradient(150deg, rgba(255,255,255,0.725) 0%, rgba(255,255,255,0.45) 42%, rgba(255,255,255,0.55) 100%); border: 1px solid rgba(var(--ink-rgb),0.163); box-shadow: inset 0 1px 0 rgb(255,255,255),          
+    inset 0 -1px 0 rgba(255,255,255,0.46),
+    inset 0 0 0 1px rgba(255,255,255,0.4),
+    0 24px 60px -24px rgba(40,52,90,0.208),
+    0 2px 10px rgba(40,52,90,0.0576); }
+body.light .cal.glass::before, body.light .day-panel.glass::before { background: radial-gradient(120% 60% at 0% 0%, rgba(255,255,255,0.75), transparent 55%),
+              radial-gradient(80% 40% at 100% 100%, rgba(var(--accent-rgb),.05), transparent 60%); }
+body.light .cal-grid .day { background: linear-gradient(160deg, rgba(255,255,255,0.575), rgba(255,255,255,0.39)); border-color: rgba(var(--ink-rgb),0.108); box-shadow: inset 0 1px 0 rgba(255,255,255,0.58); }
+body.light .cal-grid .day:hover { background: linear-gradient(160deg, rgba(255,255,255,0.75), rgba(255,255,255,0.475)); }
+body.light .cal-grid .day.selected { box-shadow: inset 0 1px 0 rgba(255,255,255,0.78), 0 0 0 3px rgba(var(--accent-rgb),.16); }
+body.light .day-panel .dgroup, body.light .day-panel .ml-row, body.light .day-panel .ml-kpis span, body.light .day-panel .yr { background: linear-gradient(160deg, rgba(255,255,255,0.65), rgba(255,255,255,0.425)); border-color: rgba(var(--ink-rgb),0.119); box-shadow: inset 0 1px 0 rgba(255,255,255,0.58); }
+body.light .day-panel .panel-tabs { background: rgba(20,30,60,0.045); }
+
+/* --- из features.css --- */
+body.light .tag-chip.on { color: rgb(127,121,103); }
+body.light .h-kpis .kpi { background: linear-gradient(160deg, rgba(255,255,255,0.675), rgba(255,255,255,0.425)); }
+body.light .h-svc { background: linear-gradient(160deg, rgba(255,255,255,0.55), rgba(255,255,255,0.375)); }
+body.light .wcard { background: linear-gradient(160deg, rgba(255,255,255,0.7), rgba(255,255,255,0.425)); box-shadow: inset 0 1px 0 rgba(255,255,255,0.58); }
+body.light .wc-svc { background: rgba(255,255,255,0.6); }
+body.light .wcard .rb-bar { background: rgba(255,255,255,0.7); }
+body.light .drag-ghost { box-shadow: 0 10px 30px rgba(40,52,90,0.128); color: rgba(var(--ink-rgb),1); }
+body.light .rsel i { background: rgba(20,30,60,0.0375); }
+body.light .rsel input:checked + i::after { color: rgba(var(--ink-rgb),1); }
+body.light .bulk-bar input.dt { background: rgba(20,30,60,0.05); }
+body.light .toast-btn { background: rgba(255,255,255,0.8); }
+body.light .toast-btn:hover { background: rgba(255,255,255,0.92); }
+body.light .hist-filter { background: rgba(20,30,60,0.045); }
+body.light .hist-act { background: rgba(255,255,255,0.6); }
+body.light .dir-table input { background: rgba(20,30,60,0.035); }
+body.light kbd { background: rgba(255,255,255,0.65); }
+@media print {
+  body.light { background: rgba(255,255,255,0.92) !important; }
+  body.light.printing #printArea { color: rgba(20,30,60,0.25); }
+}
+body.light .cal.glass, body.light .day-panel.glass { box-shadow: inset 0 1px 0 rgba(255,255,255,0.94), 0 24px 60px -24px rgba(40,52,90,0.208), 0 2px 10px rgba(40,52,90,0.0576); }
+body.light.light .cal.glass, body.light.light .day-panel.glass { box-shadow: inset 0 1px 0 rgb(255,255,255), 0 18px 40px -22px rgba(40,52,90,0.09); }
+
+/* ===== Ручные правки ===== */
+body.light .btn.primary, body.light .btn.primary:hover, body.light .day.today .num, body.light .toast-btn:hover { color: #fff; }
+body.light .tag-chip { color: var(--order-ink); border-color: rgba(var(--order-rgb),.35); background: rgba(var(--order-rgb),.09); }
+body.light .tag-chip.on { color: color-mix(in srgb, var(--order) 45%, black); background: rgba(var(--order-rgb),.36); border-color: rgba(var(--order-rgb),.8); }
+body.light .overlay { background: rgba(var(--shade-rgb), .28); }
+body.light .drawer-overlay { background: rgba(var(--shade-rgb), .2); }
+body.light .contact { color: var(--done-ink); }
+body.light .drag-ghost { color: #fff; }
+body.light .bulk-bar { background: rgba(255,255,255,.88); border-color: rgba(var(--accent-rgb),.35); }
+body.light .hist-act { background: rgba(var(--ink-rgb),.06); }
+body.light .hist-act.a-delete, body.light .hist-act.a-unlink { color: var(--late-ink); }
+body.light .hist-act.a-restore, body.light .hist-act.a-restore_file, body.light .hist-act.a-pack { color: var(--done-ink); }
+body.light .hist-act.a-create, body.light .hist-act.a-import { color: var(--accent-ink); }
+body.light .hist-act.a-attach, body.light .hist-act.a-received { color: var(--recv-ink); }
+body.light .hist-rep.link { color: var(--accent-ink); }
+body.light .sd-ocr { color: var(--recv-ink); background: rgba(var(--recv-rgb),.14); }
+body.light .rsel i { background: rgba(255,255,255,.8); }
+body.light .rsel input:checked + i { background: var(--accent); }
+body.light .wc-svc.ok, body.light .ok-t { color: var(--done-ink); }
+body.light .wc-svc.late { color: var(--late-ink); }
+body.light .titlebar .tb-btns button:hover { background: rgba(var(--ink-rgb),.08); }
+body.light .titlebar .tb-btns button.close:hover { background: #c42b1c; color: #fff; }
+body.light .check .switch { background: rgba(22, 30, 52, .2); }
+body.light .check .switch::after { background: #fff; box-shadow: 0 1px 2px rgba(22, 30, 52, .3); }
+body.light .check input:checked + .switch { background: var(--accent); }

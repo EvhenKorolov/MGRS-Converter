@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<title>MGRS-Конвертер</title>
+<link rel="stylesheet" href="leaflet/leaflet.css">
+<!-- rk/ — стили «Рапорт-Контроля» без изменений, своё — только в app.css -->
+<link rel="stylesheet" href="rk/style.css">
+<link rel="stylesheet" href="rk/features.css">
+<link rel="stylesheet" href="rk/theme-light.css">
+<link rel="stylesheet" href="rk/glass.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body data-theme="dark">
+<div class="bg" aria-hidden="true"></div>
+<div class="bg-art" aria-hidden="true"></div>
+
+<header class="titlebar" data-tauri-drag-region>
+  <div class="tb-left" data-tauri-drag-region>
+    <div class="tb-logo" data-tauri-drag-region><img src="logo.svg" alt=""></div>
+    <div class="tb-title" data-i18n="app" data-tauri-drag-region></div>
+    <div class="tb-unit" data-tauri-drag-region>СК-42 ⇄ WGS-84 ⇄ MGRS</div>
+  </div>
+  <div class="tb-search search" id="tbSearch">
+    <svg class="ts-ico" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.6"/><path d="M10.4 10.4 14 14"/></svg>
+    <input id="search" data-i18n-ph="searchPh" autocomplete="off" spellcheck="false">
+    <button class="ts-clear" id="searchClear" type="button" tabindex="-1" aria-label="Clear">✕</button>
+    <kbd class="ts-kbd">Ctrl+F</kbd>
+  </div>
+  <div class="tb-right" data-tauri-drag-region>
+    <div class="tb-btns">
+      <button id="tbMin" tabindex="-1" aria-label="Minimize">&#xE921;</button>
+      <button id="tbMax" tabindex="-1" aria-label="Maximize">&#xE922;</button>
+      <button id="tbClose" class="close" tabindex="-1" aria-label="Close">&#xE8BB;</button>
+    </div>
+  </div>
+</header>
+
+<div class="app">
+  <aside class="sidebar glass">
+    <div class="brand">
+      <div class="logo"><img src="logo.svg" alt=""></div>
+      <div class="brand-text">
+        <div class="brand-title" data-i18n="app"></div>
+        <div class="brand-sub" data-i18n="sub"></div>
+      </div>
+    </div>
+    <button class="btn-new" id="btnPaste" type="button" title="Ctrl+Shift+V"><span class="bn-orb" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 6.5v11M6.5 12h11"/></svg></span><span class="bn-lbl" data-i18n="pasteGo"></span></button>
+    <div class="stats" id="sideStats"></div>
+    <div class="side-foot">
+      <div class="seg lang-switch" id="langSwitch">
+        <button data-lang="ru">RU</button>
+        <button data-lang="uk">UA</button>
+        <button data-lang="en">EN</button>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <h1 id="viewTitle"></h1>
+      <button class="mode-sw" id="modeSw" type="button"></button>
+    </header>
+
+    <section class="view" id="view-home">
+      <div class="glass st-main cv-main">
+        <div class="cv-map">
+          <div id="map"></div>
+          <div class="map-off hidden" id="mapOff" data-i18n="mapOff"></div>
+          <div class="map-err hidden" id="mapErr" data-i18n="mapErr"></div>
+          <div class="seg map-seg" id="mapSeg" role="group" data-i18n-al="grpMap"></div>
+        </div>
+        <div class="cv-side">
+          <form class="cv-form" id="cvForm" autocomplete="off">
+            <label class="cv-fmt"><span data-i18n="grpFmt"></span><select id="fmtSel"></select></label>
+            <div class="cv-in"><input id="cvIn" data-i18n-ph="inPh" data-i18n-al="inLbl" spellcheck="false">
+              <button class="cv-x hidden" id="cvClear" type="button" data-i18n-tt="clear"></button></div>
+            <div class="cv-btns">
+              <button class="btn primary" type="submit" data-i18n="go"></button>
+              <button class="btn" type="button" id="cvSwap" data-i18n="swap" data-i18n-tt="swapTip"></button>
+            </div>
+          </form>
+          <div id="cvOut" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="view hidden" id="view-reports">
+      <div class="glass st-main bt-main">
+        <header class="an-head"><div><h2 data-i18n="btTitle"></h2><p data-i18n="btSub"></p></div>
+          <div class="hm-tools" id="btTools"></div></header>
+        <textarea id="btIn" rows="6" spellcheck="false" data-i18n-ph="btPh" data-i18n-al="btTitle"></textarea>
+        <div class="bt-bar"><button class="btn primary" id="btGo" type="button" data-i18n="go"></button>
+          <button class="btn" id="btPaste" type="button" data-i18n="paste"></button>
+          <button class="btn ghost" id="btClear" type="button" data-i18n="clear"></button><span class="muted small" id="btSum"></span></div>
+        <div id="btOut"></div>
+      </div>
+    </section>
+
+    <section class="view hidden" id="view-doccal">
+      <div class="glass st-main">
+        <header class="an-head"><div><h2 data-i18n="navHist"></h2><p id="hsSub"></p></div>
+          <div class="hm-tools" id="hsTools"></div></header>
+        <div id="hsOut"></div>
+      </div>
+    </section>
+
+    <section class="view hidden" id="view-settings">
+      <div class="st-wrap">
+        <nav class="glass st-nav" id="setNav"></nav>
+        <div class="glass st-main"><div class="st-sec" id="setBody"></div></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- имена разделов — как в «Рапорт-Контроле»: по ним dock.js выбирает движение вокруг линзы -->
+<nav class="nav dock" id="dock">
+  <span class="dock-lens" aria-hidden="true"></span>
+  <button class="nav-btn active" data-view="home"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21c-4-5.500-7-8.500-7-12a7 7 0 0 1 14 0c0 3.500-3 6.500-7 12z"/><circle cx="12" cy="9" r="2.500"/></svg></span><span class="lbl" data-i18n="navConv"></span></button>
+  <button class="nav-btn" data-view="reports"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3.5" width="14" height="17" rx="2.5"/><path d="M8.5 8.5h7M8.5 12h7M8.5 15.5h4"/></svg></span><span class="lbl" data-i18n="navBatch"></span></button>
+  <button class="nav-btn" data-view="doccal"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.700M4 4v4h4"/><path d="M12 8v4l3 2"/></svg></span><span class="lbl" data-i18n="navHist"></span></button>
+  <button class="nav-btn" data-view="settings"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.3"/><circle cx="9" cy="17" r="2.3"/></svg></span><span class="lbl" data-i18n="navSet"></span></button>
+</nav>
+
+<!-- этих окон здесь нет, но dock.js проверяет, закрыты ли они -->
+<div class="hidden" id="detailOverlay"></div>
+<div class="hidden" id="dashOverlay"></div>
+
+<div class="overlay hidden" id="confirmOverlay">
+  <div class="sheet glass confirm-box" role="dialog" aria-modal="true">
+    <p id="confirmText"></p>
+    <div class="actions">
+      <button class="btn ghost" id="confirmNo" type="button" data-i18n="cancel"></button>
+      <button class="btn danger" id="confirmYes" type="button" data-i18n="clearAll"></button>
+    </div>
+  </div>
+</div>
+<div class="toasts" id="toast" role="status" aria-live="polite"></div>
+
+<script src="leaflet/leaflet.js"></script>
+<script src="i18n.js"></script>
+<script src="app.js"></script>
+<script src="rk/dock.js"></script>
+<script src="start.js"></script>
+</body>
+</html>
